@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffeecionado Montra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a barista's kit list, warm and practical
+   IDEA the bar of a speciality café: tools laid out in brewing order, grind to shot
+   PICTURE the kit itself: large product photos on white counters, grouped by brew step
+   COLOUR espresso brown band, white counters, crema orange for actions
+   TYPE Archivo 800 display + Archivo text
+   LAYOUT dark band with title and brew-step route; grid of cards beneath (3 cols laptop, 2 at 720, 1 on phone) */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe9,#120c08);
+--band:light-dark(#24160e,#1c120c);
+--bandInk:#f6ede3;
+--card:light-dark(#ffffff,#1f1610);
+--ink:light-dark(#1d130d,#f1e7dc);
+--mute:light-dark(#6e5b4e,#b7a493);
+--line:light-dark(#e2d8cd,#34261c);
+--crema:light-dark(#c8621c,#ef8a3c);
+--cremaInk:light-dark(#ffffff,#1a0f08);
+--chip:light-dark(#efe5da,#2a1e16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandInk);padding-bottom:clamp(24px,3vw,40px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lede{margin:12px 0 0;max-width:60ch;color:#d8c6b5;font-size:17px}
+.count{text-align:right;color:#d8c6b5;font-size:15px;white-space:nowrap}
+.count b{display:block;color:var(--bandInk);font-size:40px;line-height:1;font-weight:800}
+.route{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.route button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #5a4233;background:transparent;color:var(--bandInk);cursor:pointer;display:flex;align-items:center;gap:8px}
+.route button:hover{border-color:#a07e66}
+.route button[aria-pressed=true]{background:var(--bandInk);color:#24160e;border-color:var(--bandInk)}
+.route button:focus-visible,.btn:focus-visible,.copy:focus-visible{outline:3px solid var(--crema);outline-offset:2px}
+.route .n{font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+main.band{padding-top:clamp(24px,3vw,40px)}
+.step{margin-bottom:clamp(28px,4vw,48px)}
+.step[hidden]{display:none}
+.stepHead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.stepHead h2{margin:0;font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.stepHead p{margin:0;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{background:#fff;aspect-ratio:4/3;display:grid;place-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.ph img{max-height:100%;width:auto;object-fit:contain;transition:transform .35s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:500;background:var(--chip);color:var(--mute);padding:3px 10px;border-radius:999px}
+.card h3{margin:0;font-size:20px;line-height:1.2;font-weight:700}
+.note{margin:0;font-size:15.5px;color:var(--ink)}
+.full{margin:0;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acts{margin-top:auto;padding-top:6px;display:flex;gap:8px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:var(--crema);color:var(--cremaInk);font-weight:700;text-decoration:none;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.copy{min-height:46px;min-width:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.copy:hover{border-color:var(--mute)}
+footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:28px}
+footer p{margin:0 0 6px}
+footer b{color:var(--ink)}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top{grid-template-columns:1fr}.count{text-align:left}.count b{display:inline;font-size:28px;margin-right:6px}.grid{grid-template-columns:1fr;gap:16px}.ph{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}.card:hover .ph img{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>O meu kit de café, do grão à chávena</h1>
+        <p class="lede">O equipamento que uso e recomendo para filtro e espresso em casa, pela ordem em que entra na preparação.</p>
+      </div>
+      <div class="count"><b id="total">7</b>produtos escolhidos</div>
+    </div>
+    <ul class="route" id="route" aria-label="Filtrar por etapa"></ul>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap" id="steps"></div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>Como Afiliado da Amazon, recebo por compras qualificadas.</b> Os links desta página são links de afiliado da amazon.es: se comprares através deles, recebo uma pequena comissão, sem custo extra para ti.</p>
+    <p>Preços e disponibilidade mudam com frequência; confirma sempre na página do produto.</p>
+  </div>
+</footer>
+
+<script>
+{
+const TAG = 'coffeecionado-21';
+const STEPS = [
+  {id:'moer', name:'Moer', desc:'Moagem fresca e consistente faz a maior diferença na chávena.'},
+  {id:'pesar', name:'Pesar', desc:'Dose e rácio certos, com o tempo sempre à vista.'},
+  {id:'filtro', name:'Filtro', desc:'Água à temperatura certa e um filtro cónico clássico.'},
+  {id:'espresso', name:'Espresso', desc:'Compactar o café no porta-filtro de forma uniforme.'}
+];
+const P = [
+  {a:'B0C8YSWMN6', s:'moer', n:'Timemore Chestnut C3 ESP Pro', k:'Moinho manual',
+   t:'Corpo todo em metal, mós cónicas S2C em aço inoxidável e manivela dobrável. Afina do espresso à prensa francesa.',
+   f:'TIMEMORE Chestnut C3 ESP PRO, moinho de café manual, corpo totalmente metálico integrado, fresadora cônica S2C de aço inoxidável, cabo dobrável, para café espresso e prensa francesa, preto'},
+  {a:'B0DYJZ1GYS', s:'pesar', n:'Balança de café com temporizador', k:'Balança',
+   t:'Precisão de 0,1 g até 5 kg, ecrã LCD e temporizador que arranca sozinho. Recarregável.',
+   f:'Balança digital de café com temporizador, balança de expresso de precisão recarregável 5 kg/0,1 g, com ecrã LCD e medição automática do tempo'},
+  {a:'B0DGPZGP7G', s:'pesar', n:'Normcore Pocket Scale V3', k:'Balança de espresso',
+   t:'Compacta, cabe debaixo da chávena na grelha da máquina. Corpo em alumínio anodizado e ecrã retroiluminado.',
+   f:'Normcore Balança de bolso V3 - Balança para expresso - Balança de barista com temporizador - corpo de alumínio anodizado com ecrã LCD retroiluminado - preto'},
+  {a:'B0C6D4GJPC', s:'filtro', n:'Chaleira Swan de pescoço de cisne', k:'Chaleira',
+   t:'Regulação de temperatura, bico fino para verter com controlo e manutenção do calor. 1200 W, inox.',
+   f:'Chaleira Swan, chaleira de aço inoxidável com regulador de temperatura, pescoço de cine, indicador térmico, 24 h quente, 1200 W, perfeita para café'},
+  {a:'B0DMF4TRH4', s:'filtro', n:'Conjunto V60 02 com servidor', k:'Filtro e jarro',
+   t:'O dripper cónico V60 tamanho 02 com o respetivo servidor, para 1 a 4 chávenas de filtro.',
+   f:'Conjunto de Filtro e Servidor de Café V60 02 - Preto'},
+  {a:'B0FH2X88N4', s:'espresso', n:'Normcore Tamper V4.1 Mini 58,5 mm', k:'Tamper',
+   t:'Mola calibrada com clique de confirmação e base plana autonivelante: a mesma pressão em todos os shots.',
+   f:'Normcore Tamper de café de 58,5 mm V4,1 mini, com mola e feedback de clique, defletor plano de aço inoxidável autonivelante, compatível com porta-filtro de máquinas expresso de 58 mm'},
+  {a:'B0GTQ9KZD2', s:'espresso', n:'Suporte IKAPE para tamper e porta-filtro', k:'Base de apoio',
+   t:'Base em alumínio que segura o porta-filtro direito enquanto compactas e arruma o tamper.',
+   f:'IKAPE Suporte para tamper de café expresso e porta-filtros, base de liga de alumínio para pressionar porta-filtros expresso, adequado para suportes de filtro a partir de 58 mm de diâmetro'}
+];
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link = a => `https://www.amazon.es/dp/${a}?tag=${TAG}`;
+
+const route = document.getElementById('route');
+const steps = document.getElementById('steps');
+document.getElementById('total').textContent = P.length;
+
+route.innerHTML = [{id:'all', name:'Tudo'}, ...STEPS].map(s => {
+  const n = s.id === 'all' ? P.length : P.filter(p => p.s === s.id).length;
+  return `<li><button type="button" data-s="${s.id}" aria-pressed="${s.id === 'all'}">${esc(s.name)} <span class="n">${n}</span></button></li>`;
+}).join('');
+
+steps.innerHTML = STEPS.map(s => `
+  <section class="step" id="${s.id}" data-s="${s.id}">
+    <div class="stepHead"><h2>${esc(s.name)}</h2><p>${esc(s.desc)}</p></div>
+    <div class="grid">${P.filter(p => p.s === s.id).map(p => `
+      <article class="card">
+        <a class="ph" href="${link(p.a)}" target="_blank" rel="sponsored nofollow noopener" aria-label="${esc(p.n)} na Amazon">
+          <img src="img/${p.a}.jpg" alt="${esc(p.n)}" loading="lazy" width="600" height="600">
+        </a>
+        <div class="body">
+          <span class="tag">${esc(p.k)}</span>
+          <h3>${esc(p.n)}</h3>
+          <p class="note">${esc(p.t)}</p>
+          <p class="full" title="${esc(p.f)}">${esc(p.f)}</p>
+          <div class="acts">
+            <a class="btn" href="${link(p.a)}" target="_blank" rel="sponsored nofollow noopener">Ver na Amazon</a>
+            <button class="copy" type="button" data-a="${p.a}">Copiar link</button>
+          </div>
+        </div>
+      </article>`).join('')}
+    </div>
+  </section>`).join('');
+
+const show = id => {
+  route.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === id)));
+  steps.querySelectorAll('.step').forEach(sec => { sec.hidden = id !== 'all' && sec.dataset.s !== id; });
+};
+route.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  show(b.dataset.s);
+  try { history.replaceState(null, '', b.dataset.s === 'all' ? location.pathname : '#' + b.dataset.s); } catch (_) {}
+});
+const fromHash = () => { const h = location.hash.slice(1); show(STEPS.some(s => s.id === h) ? h : 'all'); };
+window.addEventListener('hashchange', fromHash);
+fromHash();
+
+steps.addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  const old = b.textContent;
+  try { await navigator.clipboard.writeText(link(b.dataset.a)); b.textContent = 'Copiado'; }
+  catch (_) { b.textContent = 'Sem acesso'; }
+  setTimeout(() => { b.textContent = old; }, 1600);
+});
+}
+</script>
+</body>
+</html>
